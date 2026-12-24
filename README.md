@@ -1,2 +1,5 @@
-# codeaibc-moiz12-surtaal-music-academy
-SurTaal Music Academy by Moiz Ur Rehman
+# SurTaal Music Academy
+
+Built by **Moiz Ur Rehman** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/moiz12/surtaal-music-academy/

@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>SurTaal Music Academy — Piano, Guitar, Violin, Vocals & Tabla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#100a1e;--ink2:#1a1130;--plum:#2a1a4a;--gold:#e9b44c;--gold2:#f6d488;--teal:#2dd4bf;--coral:#ff7a59;--cream:#f7efe0;--mut:#b9aed0;--line:rgba(247,239,224,.14);--rail:78px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--cream);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+::selection{background:var(--gold);color:var(--ink)}
+/* left rail — this site's signature layout */
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);z-index:60;background:rgba(16,10,30,.92);backdrop-filter:blur(14px);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:26px}
+.logo{font-family:Marcellus,serif;font-size:26px;color:var(--gold);line-height:1;text-align:center}.logo small{display:block;font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.28em;color:var(--mut);margin-top:5px}
+.rail nav{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.rail nav a{writing-mode:vertical-rl;transform:rotate(180deg);padding:14px 10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);border-radius:99px;min-height:44px;display:flex;align-items:center}
+.rail nav a:hover{color:var(--ink);background:var(--gold)}
+.rail .book{margin-top:auto;writing-mode:vertical-rl;transform:rotate(180deg);background:var(--coral);color:#1c0d08;font-weight:800;letter-spacing:.18em;font-size:11px;text-transform:uppercase;padding:16px 11px;border-radius:99px;min-height:44px}
+main{margin-left:var(--rail);overflow-x:clip}
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:radial-gradient(900px 600px at 85% -10%,#3b2566 0,transparent 60%),radial-gradient(700px 500px at -10% 90%,#123b3a 0,transparent 55%),var(--ink)}
+.hero-img{position:absolute;inset:0 0 0 38%;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+.hero-img img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.hero-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,transparent 34%),linear-gradient(0deg,rgba(16,10,30,.88),transparent 46%)}
+.staff{position:absolute;left:0;right:0;top:16%;height:120px;opacity:.35;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(233,180,76,.35) 23px 24px);transform:rotate(-3deg) scale(1.1);pointer-events:none}
+.note{position:absolute;font-family:Marcellus,serif;color:var(--gold);opacity:.75;animation:float 6s ease-in-out infinite;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(8deg)}}
+.hero-in{position:relative;z-index:3;padding:110px clamp(20px,5vw,72px) 26px;max-width:1180px}
+.kick{display:inline-flex;gap:10px;align-items:center;border:1px solid rgba(233,180,76,.5);color:var(--gold2);padding:8px 14px;border-radius:99px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;background:rgba(16,10,30,.55)}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.5}}
+h1{font-family:Marcellus,serif;font-weight:400;font-size:clamp(64px,12.5vw,168px);line-height:.88;margin:22px 0 6px;letter-spacing:.01em}
+h1 .gold{color:var(--gold);font-style:italic}h1 .out{color:transparent;-webkit-text-stroke:2px var(--cream)}
+.hero p.lead{max-width:560px;color:#e6dcc8;font-size:clamp(16px,2vw,19px);line-height:1.65;margin:18px 0 26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:99px;border:0;font-weight:800;font-size:15px;transition:.25s}
+.btn-gold{background:var(--gold);color:var(--ink)}.btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(233,180,76,.35)}
+.btn-ghost{background:rgba(16,10,30,.5);color:var(--cream);border:1px solid var(--line)}.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.eq{display:flex;gap:4px;align-items:flex-end;height:34px}.eq span{width:5px;background:linear-gradient(var(--teal),var(--gold));border-radius:3px;animation:eq 1s ease-in-out infinite}
+@keyframes eq{0%,100%{height:22%}50%{height:100%}}
+/* vinyl */
+.vinyl{position:absolute;z-index:2;right:clamp(10px,6vw,90px);top:9%;width:clamp(190px,27vw,360px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#17102a 0 3px,#241743 3px 5px);border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px rgba(0,0,0,.6);animation:spin 14s linear infinite;display:grid;place-items:center}
+.vinyl:before{content:"";width:36%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 40deg,var(--gold),var(--coral),var(--gold));display:block}
+.vinyl:after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 5px rgba(0,0,0,.35)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{position:relative;z-index:3;display:flex;gap:0;flex-wrap:wrap;margin:34px clamp(20px,5vw,72px) 0;border-top:1px solid var(--line)}
+.stats div{padding:18px 28px 18px 0;margin-right:28px}.stats b{font-family:Marcellus,serif;font-size:34px;color:var(--gold);font-weight:400;display:block}.stats span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+/* playable piano */
+.piano-wrap{position:relative;z-index:4;margin:8px clamp(14px,4vw,56px) 34px;background:linear-gradient(180deg,#241743,#150d28);border:1px solid var(--line);border-radius:22px;padding:16px 16px 0;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.piano-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding:2px 4px 14px}
+.piano-head b{font-family:Marcellus,serif;font-weight:400;font-size:20px}.piano-head span{color:var(--mut);font-size:13px}
+#noteName{font-family:'Space Mono',monospace;color:var(--teal);font-size:15px;min-width:150px;text-align:right}
+.keys{position:relative;display:flex;height:150px;border-radius:0 0 14px 14px;overflow:hidden}
+.key{flex:1;background:linear-gradient(180deg,#fff8ea,#e9dcc2);border:0;border-right:1px solid #cbbd9d;color:#6b5a35;font-family:'Space Mono',monospace;font-size:12px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;transition:.12s;min-height:44px}
+.key:last-child{border-right:0}.key.hit{background:linear-gradient(180deg,var(--gold2),var(--gold));transform:translateY(3px)}
+.key.black{position:absolute;top:0;width:6.2%;height:58%;background:linear-gradient(180deg,#3a2a5e,#120a24);color:#cdbfe8;z-index:2;border-radius:0 0 7px 7px;border:1px solid #000;padding-bottom:8px;transform:translateX(-50%)}
+.key.black.hit{background:linear-gradient(180deg,var(--coral),#c94f32);color:#fff}
+/* marquee */
+.marquee{overflow:hidden;background:var(--gold);color:var(--ink);transform:rotate(-1.2deg);padding:12px 0;font-family:Marcellus,serif;font-size:20px;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:clamp(64px,9vw,118px) clamp(20px,5vw,72px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:42px}
+h2{font-family:Marcellus,serif;font-weight:400;font-size:clamp(38px,6vw,72px);line-height:1.02;margin:0}h2 em{color:var(--gold)}
+.sec-head p{max-width:420px;color:var(--mut);line-height:1.65;margin:0}
+.eyebrow{font-family:'Space Mono',monospace;color:var(--teal);font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:14px}
+/* instruments as staff rows */
+.inst-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:clamp(24px,4vw,56px);align-items:start}
+.row{width:100%;display:grid;grid-template-columns:64px 1fr auto auto;gap:16px;align-items:center;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--cream);padding:22px 10px;position:relative;transition:.25s;min-height:44px}
+.row:before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(233,180,76,.16),transparent);transition:.3s}
+.row:hover:before,.row.on:before{width:100%}
+.row .no{font-family:'Space Mono',monospace;color:var(--mut);font-size:13px}
+.row h3{font-family:Marcellus,serif;font-weight:400;font-size:clamp(26px,3.4vw,40px);margin:0;position:relative}
+.row small{color:var(--mut);display:block;font-family:Manrope;font-size:13px;margin-top:4px}
+.row .fee{font-family:'Space Mono',monospace;color:var(--gold);white-space:nowrap}
+.row .arr{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:.25s}
+.row.on .arr{background:var(--gold);color:var(--ink);transform:rotate(-45deg)}
+.detail{position:sticky;top:28px;background:var(--ink2);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.detail img{width:100%;height:260px;object-fit:cover;display:block}
+.detail-in{padding:26px}.detail h3{font-family:Marcellus,serif;font-weight:400;font-size:32px;margin:0 0 8px}
+.detail p{color:var(--mut);line-height:1.65}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.chips span{border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12px;color:var(--gold2)}
+.detail .price{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:18px}
+.detail .price b{font-size:26px;color:var(--gold)}
+/* practice lab */
+.lab{background:linear-gradient(180deg,var(--ink2),var(--ink));border-block:1px solid var(--line)}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.panel{background:rgba(16,10,30,.65);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,36px)}
+.panel h3{font-family:Marcellus,serif;font-weight:400;font-size:30px;margin:0 0 8px}.panel p{color:var(--mut);line-height:1.6}
+.metro-face{display:flex;align-items:center;gap:26px;margin:24px 0}
+.pendulum{width:120px;height:150px;position:relative;flex:none}
+.pendulum:before{content:"";position:absolute;inset:auto 8px 0 8px;height:14px;background:var(--plum);border-radius:8px}
+.arm{position:absolute;left:50%;bottom:12px;width:4px;height:128px;background:var(--gold);transform-origin:bottom center;border-radius:4px}
+.arm:after{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--coral)}
+.bpm{font-family:Marcellus,serif;font-size:72px;line-height:1;color:var(--gold)}.bpm small{font-size:15px;color:var(--mut);font-family:'Space Mono',monospace}
+input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
+label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:block;margin:18px 0 8px}
+select,input[type=text],input[type=tel],input[type=email],input[type=date]{width:100%;background:#0d0820;border:1px solid var(--line);color:var(--cream);border-radius:14px;padding:14px 16px;min-height:52px;outline:none}
+select:focus,input:focus{border-color:var(--gold)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--mut);font-weight:700;padding:10px}
+.seg button.on{background:var(--teal);color:#06231f;border-color:var(--teal)}
+.total{display:flex;justify-content:space-between;align-items:center;background:rgba(233,180,76,.1);border:1px dashed rgba(233,180,76,.5);border-radius:16px;padding:18px;margin-top:22px}
+.total b{font-size:30px;color:var(--gold)}
+/* teachers + timetable */
+.teach{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.teach img{width:100%;height:100%;min-height:420px;object-fit:cover;border-radius:26px;clip-path:polygon(0 0,100% 4%,96% 100%,3% 97%)}
+.trow{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:18px 6px;border-bottom:1px solid var(--line);align-items:center}
+.trow time{font-family:'Space Mono',monospace;color:var(--teal);font-size:13px}.trow b{font-family:Marcellus,serif;font-weight:400;font-size:21px}.trow span{color:var(--mut);font-size:13px}
+/* booking */
+.book-sec{background:radial-gradient(800px 500px at 90% 0,#3b2566,transparent 60%),var(--ink2);border-top:1px solid var(--line)}
+.book-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,56px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.full{grid-column:1/-1}
+.err{color:var(--coral);font-size:13px;min-height:20px;margin-top:10px}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;font-family:Marcellus,serif;font-size:22px;padding:16px 4px;min-height:44px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}.faq p{color:var(--mut);line-height:1.65;padding:0 4px 18px;margin:0}
+footer{padding:44px clamp(20px,5vw,72px) 60px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+footer b{font-family:Marcellus,serif;color:var(--cream);font-weight:400;font-size:22px}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(8,4,18,.8);backdrop-filter:blur(8px);display:none;place-items:center;padding:18px}
+.modal.open{display:grid}.slip{background:var(--cream);color:#241743;max-width:460px;width:100%;border-radius:24px;padding:32px;position:relative}
+.slip h3{font-family:Marcellus,serif;font-weight:400;font-size:32px;margin:0 0 6px}.slip p{color:#5c4d7a;line-height:1.6}
+.slip dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;border-block:1px dashed #c9b8e0;padding:18px 0}
+.slip dt{color:#7a6a99;font-size:12px;letter-spacing:.14em;text-transform:uppercase}.slip dd{margin:0;font-weight:800;text-align:right}
+.slip .rowbtns{display:flex;gap:10px;flex-wrap:wrap}.slip .btn{flex:1;justify-content:center}
+.reveal{transform:translateY(14px);transition:.8s cubic-bezier(.2,.7,.2,1)}.reveal.in{transform:none}
+@media(max-width:900px){
+:root{--rail:0px}main{margin-left:0}
+.rail{inset:0 0 auto 0;width:100%;max-width:100vw;overflow:hidden;height:62px;flex-direction:row;padding:8px 12px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}
+.logo{font-size:20px;text-align:left}.logo small{display:none}
+.rail nav{flex-direction:row;margin:0;gap:0;flex-wrap:nowrap}.rail nav a{writing-mode:horizontal-tb;transform:none;padding:10px 7px;font-size:10px;letter-spacing:.08em;white-space:nowrap}.rail nav a:nth-child(2),.rail nav a:nth-child(4){display:none}
+.rail .book{margin:0 0 0 auto;writing-mode:horizontal-tb;transform:none;padding:11px 13px;white-space:nowrap}
+.hero-in{padding-top:120px}.hero-img{inset:0 0 42% 0;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.hero-img:after{background:linear-gradient(0deg,var(--ink) 4%,transparent 55%)}
+.vinyl{width:118px;top:150px;right:12px;opacity:.92}
+.inst-grid,.lab-grid,.teach,.book-grid{grid-template-columns:1fr}
+.detail{position:static}.row{grid-template-columns:38px 1fr auto}.row .fee{display:none}
+form{grid-template-columns:1fr}.keys{height:128px}.stats div{margin-right:16px;padding-right:16px}
+.trow{grid-template-columns:86px 1fr}.trow span{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="rail">
+  <a class="logo" href="#top">S♪T<small>SURTAAL</small></a>
+  <nav aria-label="Main">
+    <a href="#instruments">Instruments</a><a href="#lab">Practice Lab</a><a href="#classes">Classes</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="book" href="#book">Free Trial</a>
+</header>
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-img"><img src="assets/img1.jpg" alt="Illustration of students learning piano, violin, guitar and tabla inside SurTaal Music Academy"></div>
+    <div class="staff" aria-hidden="true"></div>
+    <span class="note" style="left:6%;top:20%;font-size:44px">♪</span>
+    <span class="note" style="left:34%;top:12%;font-size:30px;animation-delay:1.2s;color:var(--teal)">♫</span>
+    <span class="note" style="left:48%;top:34%;font-size:36px;animation-delay:2s;color:var(--coral)">♩</span>
+    <div class="vinyl" aria-hidden="true"></div>
+    <div class="hero-in">
+      <span class="kick"><i></i> Admissions open · Ages 5 to 60+</span>
+      <h1>SUR<span class="gold">TAAL</span><br><span class="out">MUSIC</span> ACADEMY</h1>
+      <p class="lead">Piano ki ungliyan, guitar ki dhun, tabla ki taal — yahan har student apni awaaz dhoondta hai. Classical se contemporary tak, ustaadon ke saath, stage tak ka safar.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#book">Book a free trial class →</a>
+        <a class="btn btn-ghost" href="#instruments">Explore instruments</a>
+        <div class="eq" aria-hidden="true"><span></span><span style="animation-delay:.15s"></span><span style="animation-delay:.3s"></span><span style="animation-delay:.45s"></span><span style="animation-delay:.6s"></span><span style="animation-delay:.75s"></span><span style="animation-delay:.9s"></span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b data-count="1200">0</b><span>Students taught</span></div>
+      <div><b data-count="18">0</b><span>Expert ustaads</span></div>
+      <div><b data-count="9">0</b><span>Instruments</span></div>
+      <div><b data-count="40">0</b><span>Stage shows / year</span></div>
+    </div>
+    <div class="piano-wrap">
+      <div class="piano-head"><div><b>Try the piano — right here ♪</b><br><span>Tap the keys, or use your keyboard A–K. Yeh sirf trailer hai, film academy mein hai.</span></div><div id="noteName">♪ ready…</div></div>
+      <div class="keys" id="keys" role="group" aria-label="Playable piano"></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div>PIANO ♪ GUITAR ♫ VIOLIN ♩ TABLA ♪ VOCALS ♫ HARMONIUM ♩ DRUMS ♪ FLUTE ♫ KEYBOARD ♩&nbsp;PIANO ♪ GUITAR ♫ VIOLIN ♩ TABLA ♪ VOCALS ♫ HARMONIUM ♩ DRUMS ♪ FLUTE ♫ KEYBOARD ♩&nbsp;</div></div>
+
+  <!-- INSTRUMENTS -->
+  <section id="instruments">
+    <div class="sec-head reveal"><div><div class="eyebrow">01 · Choose your sound</div><h2>Har saaz,<br>ek <em>nayi kahani.</em></h2></div>
+    <p>Kisi bhi instrument par tap karein — fees, timing aur course ki poori detail saath wale panel mein khul jayegi. Pehli trial class bilkul free hai.</p></div>
+    <div class="inst-grid">
+      <div id="rows" class="reveal"></div>
+      <aside class="detail reveal" aria-live="polite">
+        <img id="dImg" src="assets/img2.jpg" alt="Hands playing a grand piano in golden light">
+        <div class="detail-in">
+          <h3 id="dName">Piano</h3><p id="dDesc"></p>
+          <div class="chips" id="dChips"></div>
+          <div class="price"><div><small style="color:var(--mut)">Monthly fee</small><br><b id="dFee"></b></div>
+          <a class="btn btn-gold" href="#book" id="dBook">Free trial →</a></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PRACTICE LAB -->
+  <section class="lab" id="lab">
+    <div class="sec-head reveal"><div><div class="eyebrow">02 · Practice lab</div><h2>Taal pakdo,<br><em>fee gin lo.</em></h2></div>
+    <p>Academy ke do chhote tools yahin try karein — asal metronome practice aur apni monthly fee ka hisaab, bina kisi call ke.</p></div>
+    <div class="lab-grid">
+      <div class="panel reveal">
+        <h3>Metronome</h3><p>Riyaz ka sab se wafadar saathi. Tempo set karein aur start dabayein — har beat par click aur pendulum ki harkat milegi.</p>
+        <div class="metro-face">
+          <div class="pendulum"><div class="arm" id="arm"></div></div>
+          <div><div class="bpm"><span id="bpmVal">84</span> <small>BPM</small></div><p id="tempoName" style="margin:6px 0 0">Andante — chalne ki raftaar</p></div>
+        </div>
+        <label for="bpm">Tempo · 40–208 BPM</label>
+        <input type="range" id="bpm" min="40" max="208" value="84">
+        <button class="btn btn-gold" id="metroBtn" style="margin-top:14px">▶ Start metronome</button>
+      </div>
+      <div class="panel reveal">
+        <h3>Fee calculator</h3><p>Instrument, level aur haftay ki classes chunein — monthly fee foran samne. Koi hidden charges nahi.</p>
+        <label for="calcInst">Instrument</label><select id="calcInst"></select>
+        <label>Level</label>
+        <div class="seg" id="levelSeg">
+          <button type="button" data-mult="1" class="on">Beginner</button>
+          <button type="button" data-mult="1.25">Intermediate</button>
+          <button type="button" data-mult="1.5">Advanced</button>
+        </div>
+        <label>Classes per week</label>
+        <div class="seg" id="freqSeg">
+          <button type="button" data-freq="1">1 / week</button>
+          <button type="button" data-freq="2" class="on">2 / week</button>
+          <button type="button" data-freq="3">3 / week</button>
+        </div>
+        <div class="total"><span>Monthly fee<br><small style="color:var(--mut)" id="calcNote"></small></span><b id="calcTotal">Rs 0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASSES -->
+  <section id="classes">
+    <div class="sec-head reveal"><div><div class="eyebrow">03 · Weekly classes</div><h2>Ustaad, waqt<br>aur <em>mehfil.</em></h2></div>
+    <p>Har haftay group classes, one-to-one sessions aur mahine ke aakhir mein students ki apni mehfil — jahan seekha hua stage par chamakta hai.</p></div>
+    <div class="teach">
+      <img class="reveal" src="assets/img3.jpg" alt="Illustration of a teacher guiding a singer and a guitarist under warm stage lights">
+      <div class="reveal" id="timetable"></div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="book-sec" id="book">
+    <div class="book-grid">
+      <div class="reveal"><div class="eyebrow">04 · Free trial</div><h2>Pehli class<br><em>hamari taraf se.</em></h2>
+      <p style="color:var(--mut);line-height:1.7;max-width:420px">Form bharein, trial slip download karein aur academy aakar dikhayein. Koi payment nahi, koi pabandi nahi — sirf 45 minute ka music.</p>
+      <p style="line-height:2">14-B Music Street, Gulberg<br>Phone: 0300-1234567 · hello@surtaal.example<br>Hours: Mon–Sat, 10am – 9pm</p></div>
+      <form id="trialForm" class="reveal" novalidate>
+        <div><label for="fName">Student name *</label><input id="fName" type="text" placeholder="e.g. Ahmed Raza" autocomplete="name"></div>
+        <div><label for="fPhone">Mobile number *</label><input id="fPhone" type="tel" placeholder="03xx-xxxxxxx" autocomplete="tel"></div>
+        <div><label for="fInst">Instrument *</label><select id="fInst"></select></div>
+        <div><label for="fAge">Age group</label><select id="fAge"><option>5–10 years</option><option selected>11–17 years</option><option>18–30 years</option><option>30+ years</option></select></div>
+        <div class="full"><label for="fDate">Preferred trial date *</label><input id="fDate" type="date"></div>
+        <div class="full"><div class="err" id="formErr" role="alert"></div>
+        <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center">Book my free trial ♪</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="sec-head reveal"><div><div class="eyebrow">05 · Sawal jawab</div><h2>Aksar poochhe<br><em>jaane wale sawal</em></h2></div></div>
+    <div class="reveal">
+      <details><summary>Kya mujhe apna instrument lana hoga?</summary><p>Nahi. Academy ke paas piano, guitar, violin, tabla aur harmonium sab maujood hain. Ghar par practice ke liye hum rent par instrument bhi dete hain.</p></details>
+      <details><summary>Main bilkul beginner hoon, chalega?</summary><p>Bilkul. Zyada tar students zero se shuru karte hain. Pehle mahine mein aap apna pehla geet bajana seekh jayenge — yeh hamara waada hai.</p></details>
+      <details><summary>Online classes bhi hain?</summary><p>Haan, vocals, piano aur guitar ki live online classes bhi hoti hain, wohi ustaad aur wohi syllabus ke saath.</p></details>
+      <details><summary>Certificate milta hai?</summary><p>Har level ke ikhtitam par academy ka certificate aur saal mein do martaba stage performance ka mauqa milta hai.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <div><b>SurTaal Music Academy</b><br>Sur bhi, taal bhi — dono yahin.</div>
+    <div>14-B Music Street, Gulberg<br>0300-1234567 · hello@surtaal.example</div>
+    <div>Mon–Sat · 10am–9pm<br>© <span id="yr"></span> SurTaal</div>
+  </footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="slipTitle">
+  <div class="slip">
+    <h3 id="slipTitle">♪ Trial class booked!</h3>
+    <p>Yeh slip academy par dikhayein. Hum ek din pehle call karke confirm bhi karenge.</p>
+    <dl id="slipData"></dl>
+    <div class="rowbtns">
+      <button class="btn btn-gold" id="dlSlip">Download slip</button>
+      <button class="btn" id="closeModal" style="background:#241743;color:#f7efe0">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var INSTRUMENTS=[
+ {name:"Piano",urdu:"Grand piano & keyboard",fee:8000,img:"assets/img2.jpg",desc:"Ungliyon ki mashq se Chopin tak. Western notation, chords aur apne pasandeeda geet — sab step by step.",chips:["Ages 5+","Notation reading","2 classes / week","45 min"]},
+ {name:"Guitar",urdu:"Acoustic & electric",fee:6000,img:"assets/img3.jpg",desc:"Pehle mahine mein teen geet. Strumming, fingerstyle aur lead — jo style dil ko bhaye.",chips:["Ages 8+","Chords & tabs","2 classes / week","45 min"]},
+ {name:"Vocals",urdu:"Classical & contemporary singing",fee:7000,img:"assets/img3.jpg",desc:"Saans ki technique, sur ki pakad aur stage confidence. Raag se pop tak har rang.",chips:["Ages 6+","Raag & voice training","2 classes / week","60 min"]},
+ {name:"Violin",urdu:"Western & eastern styles",fee:9000,img:"assets/img1.jpg",desc:"Kamaan ki nazakat aur sur ki bulandi. Solo aur orchestra dono ki tayyari.",chips:["Ages 7+","Bow technique","2 classes / week","45 min"]},
+ {name:"Tabla",urdu:"Taal, theka & rela",fee:5500,img:"assets/img1.jpg",desc:"Teen taal se jhap taal tak. Ustaad ke saath baith kar asal mehfil wala andaaz.",chips:["Ages 8+","Classical taal","2 classes / week","60 min"]},
+ {name:"Harmonium",urdu:"Ghazal, qawwali & bhajan",fee:5000,img:"assets/img2.jpg",desc:"Mehfil ki jaan. Sur, sargam aur sangat — gaane ke saath bajana seekhein.",chips:["Ages 10+","Sargam & sangat","2 classes / week","45 min"]}
+];
+var CLASSES=[
+ ["Mon · 4pm","Kids Piano Circle","Ustad Imran · Room A"],
+ ["Tue · 5pm","Guitar Beginners","Sara Khan · Room B"],
+ ["Wed · 6pm","Classical Vocals","Ustad Rafiq · Mehfil Hall"],
+ ["Thu · 5pm","Violin Ensemble","Ayesha Malik · Room A"],
+ ["Fri · 4pm","Tabla & Taal Lab","Ustad Nawaz · Room C"],
+ ["Sat · 7pm","Student Mehfil — live stage","Har mahine ke aakhir mein"]
+];
+function rs(n){return "Rs "+Math.round(n).toLocaleString("en-PK")}
+/* instrument rows + detail */
+var rows=document.getElementById("rows"),selected=0;
+INSTRUMENTS.forEach(function(it,i){
+  var b=document.createElement("button");b.type="button";b.className="row"+(i===0?" on":"");
+  b.innerHTML='<span class="no">0'+(i+1)+'</span><h3>'+it.name+'<small>'+it.urdu+'</small></h3><span class="fee">'+rs(it.fee)+'/mo</span><span class="arr">→</span>';
+  b.addEventListener("click",function(){selectInst(i)});rows.appendChild(b);
+});
+function selectInst(i){
+  selected=i;var it=INSTRUMENTS[i];
+  Array.prototype.forEach.call(rows.children,function(r,j){r.classList.toggle("on",j===i)});
+  document.getElementById("dImg").src=it.img;
+  document.getElementById("dName").textContent=it.name;
+  document.getElementById("dDesc").textContent=it.desc;
+  document.getElementById("dFee").textContent=rs(it.fee);
+  document.getElementById("dChips").innerHTML=it.chips.map(function(c){return "<span>"+c+"</span>"}).join("");
+  document.getElementById("calcInst").value=i;
+  document.getElementById("fInst").value=it.name;
+  calc();
+}
+/* timetable */
+document.getElementById("timetable").innerHTML=CLASSES.map(function(c){
+  return '<div class="trow"><time>'+c[0]+'</time><b>'+c[1]+'</b><span>'+c[2]+'</span></div>'}).join("");
+/* selects */
+var calcInst=document.getElementById("calcInst"),fInst=document.getElementById("fInst");
+INSTRUMENTS.forEach(function(it,i){
+  var o=document.createElement("option");o.value=i;o.textContent=it.name+" — "+rs(it.fee)+"/mo";calcInst.appendChild(o);
+  var o2=document.createElement("option");o2.value=it.name;o2.textContent=it.name;fInst.appendChild(o2);
+});
+/* fee calculator */
+var mult=1,freq=2;
+function segWire(id,fn){var el=document.getElementById(id);
+  el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+    Array.prototype.forEach.call(el.children,function(x){x.classList.toggle("on",x===b)});fn(b);calc();});}
+segWire("levelSeg",function(b){mult=parseFloat(b.dataset.mult)});
+segWire("freqSeg",function(b){freq=parseInt(b.dataset.freq,10)});
+calcInst.addEventListener("change",function(){selectInst(parseInt(calcInst.value,10))});
+function calc(){
+  var it=INSTRUMENTS[parseInt(calcInst.value||0,10)];
+  var total=it.fee*mult*(freq/2);
+  document.getElementById("calcTotal").textContent=rs(total);
+  document.getElementById("calcNote").textContent=it.name+" · "+freq+" class"+(freq>1?"es":"")+"/week · trial free";
+}
+/* audio */
+var AC=null;
+function audio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)()}if(AC.state==="suspended")AC.resume();return AC}
+function tone(freq,dur,type,vol){
+  var ctx=audio(),o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type||"triangle";o.frequency.value=freq;
+  g.gain.setValueAtTime(vol||.25,ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+(dur||1.4));
+  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(dur||1.4));
+}
+/* piano: C4..C5 */
+var NOTES=[["C",261.63,"A"],["D",293.66,"S"],["E",329.63,"D"],["F",349.23,"F"],["G",392.00,"G"],["A",440.00,"H"],["B",493.88,"J"],["C′",523.25,"K"]];
+var BLACK=[["C♯",277.18,1],["D♯",311.13,2],["F♯",369.99,4],["G♯",415.30,5],["A♯",466.16,6]];
+var keysEl=document.getElementById("keys"),noteName=document.getElementById("noteName");
+function playKey(btn,name,freq){
+  tone(freq,1.6,"triangle",.28);tone(freq*2,.7,"sine",.08);
+  noteName.textContent="♪ "+name+" · "+Math.round(freq)+" Hz";
+  btn.classList.add("hit");setTimeout(function(){btn.classList.remove("hit")},220);
+}
+NOTES.forEach(function(n){
+  var b=document.createElement("button");b.type="button";b.className="key";b.textContent=n[0];
+  b.setAttribute("aria-label","Piano note "+n[0]);
+  b.addEventListener("pointerdown",function(){playKey(b,n[0],n[1])});
+  b.dataset.kbd=n[2];b.dataset.name=n[0];b.dataset.freq=n[1];keysEl.appendChild(b);
+});
+BLACK.forEach(function(n){
+  var b=document.createElement("button");b.type="button";b.className="key black";b.textContent=n[0];
+  b.style.left=(n[2]/8*100)+"%";b.setAttribute("aria-label","Piano note "+n[0]);
+  b.addEventListener("pointerdown",function(e){e.stopPropagation();playKey(b,n[0],n[1])});
+  keysEl.appendChild(b);
+});
+document.addEventListener("keydown",function(e){
+  if(e.metaKey||e.ctrlKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  var b=keysEl.querySelector('[data-kbd="'+e.key.toUpperCase()+'"]');
+  if(b)playKey(b,b.dataset.name,parseFloat(b.dataset.freq));
+});
+/* metronome */
+var bpmEl=document.getElementById("bpm"),metroTimer=null,beat=0;
+function tempoLabel(v){return v<60?"Largo — bohat dheere":v<76?"Adagio — aaram se":v<108?"Andante — chalne ki raftaar":v<132?"Moderato — darmiyani raftaar":v<168?"Allegro — tez aur khush":"Presto — bijli ki raftaar"}
+bpmEl.addEventListener("input",function(){
+  document.getElementById("bpmVal").textContent=bpmEl.value;
+  document.getElementById("tempoName").textContent=tempoLabel(+bpmEl.value);
+  if(metroTimer){stopMetro();startMetro()}
+});
+function tick(){
+  beat++;tone(beat%4===1?1568:1046,.09,"sine",.22);
+  var arm=document.getElementById("arm");
+  arm.style.transition="transform "+(60/+bpmEl.value)+"s ease-in-out";
+  arm.style.transform="rotate("+(beat%2?26:-26)+"deg)";
+}
+function startMetro(){audio();beat=0;tick();metroTimer=setInterval(tick,60000/+bpmEl.value);
+  document.getElementById("metroBtn").textContent="■ Stop metronome"}
+function stopMetro(){clearInterval(metroTimer);metroTimer=null;
+  document.getElementById("arm").style.transform="rotate(0deg)";
+  document.getElementById("metroBtn").textContent="▶ Start metronome"}
+document.getElementById("metroBtn").addEventListener("click",function(){metroTimer?stopMetro():startMetro()});
+/* booking */
+var slipText="";
+document.getElementById("fDate").min=new Date().toISOString().slice(0,10);
+document.getElementById("trialForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=document.getElementById("fName").value.trim(),
+      phone=document.getElementById("fPhone").value.trim(),
+      inst=fInst.value,age=document.getElementById("fAge").value,
+      date=document.getElementById("fDate").value,err=document.getElementById("formErr");
+  if(name.length<3){err.textContent="Baraye meharbani student ka naam likhein.";return}
+  if(phone.replace(/\D/g,"").length<10){err.textContent="Sahi mobile number likhein (kam az kam 10 digits).";return}
+  if(!date){err.textContent="Trial ki date chunein.";return}
+  err.textContent="";
+  var nice=new Date(date+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  var code="ST-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  document.getElementById("slipData").innerHTML=
+    "<dt>Student</dt><dd>"+name+"</dd><dt>Instrument</dt><dd>"+inst+"</dd>"+
+    "<dt>Age group</dt><dd>"+age+"</dd><dt>Trial date</dt><dd>"+nice+"</dd>"+
+    "<dt>Mobile</dt><dd>"+phone+"</dd><dt>Slip code</dt><dd>"+code+"</dd>";
+  slipText="SurTaal Music Academy — Free Trial Slip\nStudent: "+name+"\nInstrument: "+inst+
+    "\nAge group: "+age+"\nTrial date: "+nice+"\nMobile: "+phone+"\nSlip code: "+code+
+    "\nAddress: 14-B Music Street, Gulberg · 0300-1234567";
+  document.getElementById("modal").classList.add("open");
+});
+document.getElementById("closeModal").addEventListener("click",function(){document.getElementById("modal").classList.remove("open")});
+document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
+document.getElementById("dlSlip").addEventListener("click",function(){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([slipText],{type:"text/plain"}));
+  a.download="surtaal-trial-slip.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+/* reveal + counters */
+var io=new IntersectionObserver(function(es){es.forEach(function(en){
+  if(!en.isIntersecting)return;en.target.classList.add("in");io.unobserve(en.target);
+  en.target.querySelectorAll("[data-count]").forEach(function(el){
+    var target=+el.dataset.count,t0=performance.now();
+    (function step(t){var p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(target*p).toLocaleString()+(p===1?"+":"");
+      if(p<1)requestAnimationFrame(step)})(t0);
+  });
+})},{threshold:.15});
+document.querySelectorAll(".reveal,.stats").forEach(function(el){io.observe(el)});
+document.getElementById("yr").textContent=new Date().getFullYear();
+selectInst(0);
+</script>
+</body>
+</html>
